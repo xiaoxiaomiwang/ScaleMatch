@@ -1,0 +1,7 @@
+{
+  "complete": true,
+  "total_samples": 96,
+  "num_batches": 1,
+  "batch_size": 10000,
+  "resumed_from_rows": 0
+}

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=scalematch-data
+#SBATCH --partition=normal
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=240G
+#SBATCH --time=72:00:00
+#SBATCH --output=logs/scalematch_data_%j.out
+#SBATCH --error=logs/scalematch_data_%j.err
+
+set -euo pipefail
+
+PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$PROJECT_ROOT"
+mkdir -p logs
+
+PYTHON_BIN="${PYTHON_BIN:-python}"
+"$PYTHON_BIN" scripts/prepare_data.py --config configs/mbd.yaml --folds 0 1 2 3 4

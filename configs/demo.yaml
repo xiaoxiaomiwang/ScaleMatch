@@ -1,0 +1,29 @@
+_base_: mbd.yaml
+
+experiment:
+  output_dir: ${PROJECT_ROOT}/artifacts/demo/outputs
+  device: cpu
+  num_workers: 0
+  mixed_precision: false
+
+data:
+  tables:
+    targets_path: ${PROJECT_ROOT}/data/demo/raw/targets.parquet
+    trx_path: ${PROJECT_ROOT}/data/demo/raw/trx.parquet
+    geo_path: ${PROJECT_ROOT}/data/demo/raw/geo.parquet
+    dialog_path: ${PROJECT_ROOT}/data/demo/raw/dialog.parquet
+  cache:
+    dir: ${PROJECT_ROOT}/artifacts/demo/cache
+    semantic_proto_dir: ${PROJECT_ROOT}/artifacts/demo/prototypes
+
+training:
+  epochs: 1
+  batch_size: 8
+  folds: [0]
+
+pretraining:
+  enabled: false
+
+logging:
+  use_tensorboard: false
+  use_csv: false

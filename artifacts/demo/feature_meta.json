@@ -1,0 +1,121 @@
+{
+  "dense_dims": {
+    "macro_dense": 1615,
+    "meso_dense": 1609,
+    "micro_trx_dense": 2,
+    "micro_time_feat": 6
+  },
+  "cat_cardinalities": {
+    "macro": {
+      "event_type_mode": 10,
+      "event_subtype_mode": 10,
+      "currency_mode": 5,
+      "src_type_mode": 5,
+      "dst_type_mode": 8,
+      "geo4_mode": 12
+    },
+    "meso": {
+      "event_type_mode": 10,
+      "event_subtype_mode": 10,
+      "currency_mode": 5,
+      "geo4_mode": 10
+    },
+    "micro_trx": {
+      "event_type": 10,
+      "event_subtype": 9,
+      "currency": 5,
+      "src_type": 6,
+      "dst_type": 9
+    },
+    "micro_geo": {
+      "geohash_4": 14,
+      "geohash_5": 14,
+      "geohash_6": 17
+    }
+  },
+  "field_order": {
+    "macro": [
+      "event_type_mode",
+      "event_subtype_mode",
+      "currency_mode",
+      "src_type_mode",
+      "dst_type_mode",
+      "geo4_mode"
+    ],
+    "meso": [
+      "event_type_mode",
+      "event_subtype_mode",
+      "currency_mode",
+      "geo4_mode"
+    ],
+    "micro_trx": [
+      "event_type",
+      "event_subtype",
+      "currency",
+      "src_type",
+      "dst_type"
+    ],
+    "micro_geo": [
+      "geohash_4",
+      "geohash_5",
+      "geohash_6"
+    ]
+  },
+  "semantic_proto": {
+    "method": "scalematch_semantic_prototype_alignment",
+    "thresholds_path": "artifacts/demo/prototypes/mbd_mini_5fold/fold_0/thresholds.json",
+    "specs_path": "artifacts/demo/prototypes/mbd_mini_5fold/fold_0/llm_proto_specs.json",
+    "embedding_path": "artifacts/demo/prototypes/mbd_mini_5fold/fold_0/llm_proto_embeddings.npz",
+    "embedding_meta": {
+      "embedding_path": "artifacts/demo/prototypes/mbd_mini_5fold/fold_0/llm_proto_embeddings.npz",
+      "proto_counts": {
+        "macro": 10,
+        "meso": 8
+      }
+    },
+    "train": {
+      "complete": true,
+      "method": "scalematch_semantic_prototype_alignment",
+      "num_batches": 1,
+      "total_rows": 96,
+      "elapsed_seconds": 0.32694435119628906,
+      "spec_hash": "cc01894f7cd5bdcc335bf9a718b141ef947b25de",
+      "proto_counts": {
+        "macro": 10,
+        "meso": 8,
+        "micro": 0
+      },
+      "embedding_meta": {
+        "embedding_path": "artifacts/demo/prototypes/mbd_mini_5fold/fold_0/llm_proto_embeddings.npz",
+        "proto_counts": {
+          "macro": 10,
+          "meso": 8
+        }
+      }
+    },
+    "val": {
+      "complete": true,
+      "method": "scalematch_semantic_prototype_alignment",
+      "num_batches": 1,
+      "total_rows": 24,
+      "elapsed_seconds": 0.08192777633666992,
+      "spec_hash": "cc01894f7cd5bdcc335bf9a718b141ef947b25de",
+      "proto_counts": {
+        "macro": 10,
+        "meso": 8,
+        "micro": 0
+      },
+      "embedding_meta": {
+        "embedding_path": "artifacts/demo/prototypes/mbd_mini_5fold/fold_0/llm_proto_embeddings.npz",
+        "proto_counts": {
+          "macro": 10,
+          "meso": 8
+        }
+      }
+    },
+    "proto_counts": {
+      "macro": 10,
+      "meso": 8
+    }
+  }
+}

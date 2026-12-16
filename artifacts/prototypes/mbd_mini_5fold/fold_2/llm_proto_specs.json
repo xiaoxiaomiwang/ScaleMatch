@@ -1,0 +1,392 @@
+{
+  "method": "scalematch_semantic_prototype_alignment",
+  "scales": {
+    "macro": [
+      {
+        "name": "high_event_entropy_high_avg_amount",
+        "scale": "macro",
+        "description": "High transaction event entropy combined with high average transaction amount",
+        "positive_rules": [
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_amount_variance_high_dialog_count",
+        "scale": "macro",
+        "description": "High transaction amount variance combined with high dialog count",
+        "positive_rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_amount_variance_high_event_entropy",
+        "scale": "macro",
+        "description": "High transaction amount variance combined with high event entropy",
+        "positive_rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_amount_variance_low_dialog_gap",
+        "scale": "macro",
+        "description": "High transaction amount variance combined with low dialog gap",
+        "positive_rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_max_amount_high_dialog_count",
+        "scale": "macro",
+        "description": "High maximum transaction amount combined with high dialog count",
+        "positive_rules": [
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_max_amount_low_dialog_gap",
+        "scale": "macro",
+        "description": "High maximum transaction amount combined with low dialog gap",
+        "positive_rules": [
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_total_amount_high_dialog_count",
+        "scale": "macro",
+        "description": "High total transaction amount combined with high dialog count",
+        "positive_rules": [
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_total_amount_low_dialog_gap",
+        "scale": "macro",
+        "description": "High total transaction amount combined with low dialog gap",
+        "positive_rules": [
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_max_amount_high_event_entropy",
+        "scale": "macro",
+        "description": "High maximum transaction amount combined with high event entropy",
+        "positive_rules": [
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_transaction_count_high_avg_amount",
+        "scale": "macro",
+        "description": "High transaction count combined with high average transaction amount",
+        "positive_rules": [
+          {
+            "feature": "macro_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      }
+    ],
+    "meso": [
+      {
+        "name": "high_density_high_mean",
+        "scale": "meso",
+        "description": "High transaction density and high average amount",
+        "positive_rules": [
+          {
+            "feature": "meso_density_change",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_trx_high_mean",
+        "scale": "meso",
+        "description": "High transaction count and high average amount",
+        "positive_rules": [
+          {
+            "feature": "meso_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_active_days_high_mean",
+        "scale": "meso",
+        "description": "High active days and high average amount",
+        "positive_rules": [
+          {
+            "feature": "meso_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_volatility_high_mean",
+        "scale": "meso",
+        "description": "High amount volatility and high average amount",
+        "positive_rules": [
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_amount_max_high_density",
+        "scale": "meso",
+        "description": "High maximum amount and high density change",
+        "positive_rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_density_change",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_amount_max_high_active",
+        "scale": "meso",
+        "description": "High maximum amount and high active days",
+        "positive_rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_amount_max_high_trx",
+        "scale": "meso",
+        "description": "High maximum amount and high transaction count",
+        "positive_rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      },
+      {
+        "name": "high_amount_max_high_volatility",
+        "scale": "meso",
+        "description": "High maximum amount and high amount volatility",
+        "positive_rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "negative_rules": [],
+        "source": "qwen3_14b_data_summary"
+      }
+    ]
+  },
+  "generator": {
+    "model": "Qwen3-14B",
+    "embedding_model": "Qwen3-Embedding-0.6B",
+    "scope": "train-fold-only"
+  }
+}

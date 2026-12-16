@@ -1,0 +1,251 @@
+experiment:
+  name: mbd_mini_5fold
+  output_dir: ${PROJECT_ROOT}/outputs/scalematch
+  seed: 42
+  device: cuda
+  num_workers: 8
+  mixed_precision: true
+
+data:
+  tables:
+    targets_path: ${PROJECT_ROOT}/data/mbd/extracted/targets
+    trx_path: ${PROJECT_ROOT}/data/mbd/extracted/detail/trx
+    geo_path: ${PROJECT_ROOT}/data/mbd/extracted/detail/geo
+    dialog_path: ${PROJECT_ROOT}/data/mbd/extracted/detail/dialog
+    folds_path: ""
+  formats:
+    targets: parquet
+    trx: parquet
+    geo: parquet
+    dialog: parquet
+    folds: auto
+  fields:
+    targets:
+      client_id: client_id
+      reporting_date: mon
+      labels: [target_1, target_2, target_3, target_4]
+      fold: fold
+    trx:
+      client_id: client_id
+      time: event_time
+      amount: amount
+      event_type: event_type
+      event_subtype: event_subtype
+      currency: currency
+      src_type: src_type11
+      dst_type: dst_type11
+    geo:
+      client_id: client_id
+      time: event_time
+      geohash_4: geohash_4
+      geohash_5: geohash_5
+      geohash_6: geohash_6
+    dialog:
+      client_id: client_id
+      time: event_time
+      embedding_column: embedding
+      embedding_prefix: emb_
+      embedding_columns: []
+  cache:
+    enabled: true
+    dir: ${PROJECT_ROOT}/artifacts/cache
+    rebuild: false
+    resume_partial: true
+    source_experiment_name: ""
+    semantic_proto_dir: ${PROJECT_ROOT}/artifacts/prototypes
+  split:
+    n_folds: 5
+    official_fold_required: true
+
+features:
+  label_count: 4
+  dialog_embedding_dim: 768
+  scaler:
+    type: zscore
+    clip: 10.0
+  vocab:
+    min_freq: 5
+    top_k: 500
+    distribution_top_k: 20
+  windows:
+    end_at_reporting_date: true
+    macro_bucket_days: 30
+    macro_start_days: 180
+    macro_end_days: 0
+    meso_start_days: 30
+    meso_end_days: 0
+    meso_bucket_days: 7
+    micro_days: 7
+    micro_alt_days: 14
+    micro_use_alt: false
+    micro_max_events: 256
+  dialog_pooling:
+    use_attention_pooling: false
+
+model:
+  name: scalematch
+  d_model: 128
+  dropout: 0.1
+  semantic_proto:
+    enabled: true
+    force_rebuild: false
+    force_regenerate_specs: false
+    macro_count: 10
+    meso_count: 8
+    loss_weight: 1.0
+    macro_weight: 0.05
+    meso_weight: 0.03
+    text_ce_weight: 0.02
+    learnable_text_delta: true
+    text_delta_scale: 0.02
+    discovery:
+      max_rows: 250000
+      threshold_max_rows: 0
+      atomic_top_k_for_pairs: 12
+      max_candidates_per_scale: 40
+    llm_generator:
+      enabled: false
+      model_path: ${QWEN3_14B_PATH}
+      device_map: manual_cuda
+      device: cuda
+      manual_cuda_if_no_accelerate: true
+      torch_dtype: bfloat16
+      offload_folder: ${PROJECT_ROOT}/artifacts/model_offload/qwen3_14b
+      enable_thinking: false
+      per_scale_generation: true
+      top_candidates_per_scale:
+        macro: 12
+        meso: 12
+      max_new_tokens_per_scale:
+        macro: 1536
+        meso: 1536
+      json_retries: 1
+      temperature: 0.0
+      top_p: 0.8
+      max_new_tokens: 3072
+      fallback_to_candidates: true
+    embedding_model:
+      model_path: ${QWEN3_EMBEDDING_PATH}
+      device_map: manual_cuda
+      device: cuda
+      manual_cuda_if_no_accelerate: true
+      torch_dtype: bfloat16
+      offload_folder: ${PROJECT_ROOT}/artifacts/model_offload/qwen3_embedding
+      batch_size: 16
+      max_length: 2048
+  encoder:
+    meso_type: transformer
+    micro_type: transformer
+    num_layers: 2
+    nhead: 4
+    ff_dim: 256
+    tcn_kernel_size: 3
+  embeddings:
+    cat_emb_dim: 16
+    modality_emb_dim: 16
+    time_mlp_hidden: 64
+  token_projector:
+    type: learnable_queries
+    meso_tokens: 4
+    micro_tokens: 8
+  decay:
+    tau_macro: 120.0
+    tau_meso: 30.0
+    tau_micro: 7.0
+  modality_weights:
+    enforce_order: true
+    macro_init: 0.7
+    meso_init: 1.0
+    micro_init: 1.3
+  semantic_tokens:
+    meso_tokens: 2
+    hidden_dim: 256
+    nhead: 4
+  horizon_fusion:
+    num_layers: 1
+    nhead: 4
+    ff_dim: 256
+  cross_horizon:
+    num_layers: 2
+    nhead: 4
+    ff_dim: 256
+  head:
+    hidden_dim: 128
+  macro_profile:
+    use_text_delta: false
+    temperature: 1.0
+    numeric_residual_scale: 1.0
+  meso_transition:
+    llm_residual_scale: 1.0
+
+metrics:
+  extended: true
+  threshold: 0.5
+  ece_bins: 15
+  topk: [100, 500, 1000]
+  topk_fractions: [0.01, 0.05, 0.1]
+
+training:
+  epochs: 8
+  batch_size: 384
+  grad_accum_steps: 1
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  early_stopping_patience: 4
+  monitor_metric: val_roc_auc_macro
+  monitor_mode: max
+  folds: [0, 1, 2, 3, 4]
+  resume_checkpoint: ""
+  auto_resume: true
+  step_checkpoint_every_n_steps: 500
+  init_model_allow_shape_mismatch: true
+  class_imbalance:
+    use_pos_weight: true
+    use_sqrt_pos_weight: true
+    pos_weight_max: 20.0
+    use_focal_loss: false
+    focal_gamma: 2.0
+    class_balanced_sampling: false
+  scheduler:
+    use: true
+    min_lr: 0.00001
+
+pretraining:
+  enabled: true
+  strict_isolation: true
+  auto_resume: true
+  resume_checkpoint: ""
+  internal_val_ratio: 0.1
+  epochs: 3
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  grad_accum_steps: 1
+  step_checkpoint_every_n_steps: 500
+  max_train_steps: 0
+  max_val_steps: 0
+  temperature: 0.2
+  mask_prob_dense: 0.15
+  mask_prob_cat: 0.15
+  mask_prob_time: 0.15
+  mask_prob_modality: 0.1
+  weight_contrastive: 1.0
+  weight_reconstruction: 1.0
+  weight_alignment: 0.2
+  include_model_aux_loss: true
+  scheduler:
+    use: true
+    min_lr: 0.00001
+
+logging:
+  level: INFO
+  use_tensorboard: true
+  use_csv: true
+  log_every_n_steps: 50
+
+inference:
+  batch_size: 256
+
+pipeline:
+  skip_completed_folds: true

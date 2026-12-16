@@ -1,0 +1,21 @@
+{
+  "complete": true,
+  "method": "scalematch_semantic_prototype_alignment",
+  "num_batches": 1,
+  "total_rows": 24,
+  "elapsed_seconds": 0.08192777633666992,
+  "spec_hash": "cc01894f7cd5bdcc335bf9a718b141ef947b25de",
+  "proto_counts": {
+    "macro": 10,
+    "meso": 8,
+    "micro": 0
+  },
+  "embedding_meta": {
+    "embedding_path": "artifacts/demo/prototypes/mbd_mini_5fold/fold_0/llm_proto_embeddings.npz",
+    "proto_counts": {
+      "macro": 10,
+      "meso": 8,
+      "micro": 0
+    }
+  }
+}

@@ -1,0 +1,2856 @@
+{
+  "method": "scalematch_semantic_prototype_alignment",
+  "cache_dir": "train_fold/pretrain_internal/feature_cache/train",
+  "sampled_rows": 250000,
+  "label_count": 4,
+  "base_label_rate": [
+    0.004412,
+    0.000532,
+    0.003808,
+    0.002588
+  ],
+  "features_by_scale": {
+    "macro": [
+      "macro_trx_count",
+      "macro_active_days",
+      "macro_amount_sum",
+      "macro_amount_mean",
+      "macro_amount_std",
+      "macro_amount_max",
+      "macro_event_entropy",
+      "macro_geo_unique",
+      "macro_geo_switches",
+      "macro_geo_entropy",
+      "macro_dialog_count",
+      "macro_dialog_latest_gap",
+      "abs_macro_amount_trend_recent_vs_old",
+      "abs_macro_count_trend_recent_vs_old"
+    ],
+    "meso": [
+      "meso_trx_count",
+      "meso_active_days",
+      "meso_amount_sum",
+      "meso_amount_mean",
+      "meso_amount_std",
+      "meso_amount_max",
+      "meso_amount_volatility",
+      "meso_density_change",
+      "meso_geo_switches",
+      "meso_geo_active",
+      "meso_geo_entropy",
+      "meso_dialog_count",
+      "meso_dialog_latest_gap",
+      "meso_macro_count_ratio",
+      "meso_macro_amount_ratio",
+      "meso_macro_geo_switch_ratio",
+      "event_type_js_meso_macro",
+      "currency_js_meso_macro"
+    ]
+  },
+  "candidates": {
+    "macro": [
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_mean:high:q80+macro:macro_event_entropy:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.045948,
+        "hits": 11487,
+        "label_rate": [
+          0.010359536867763558,
+          0.003656307129798903,
+          0.012013580569339252,
+          0.003656307129798903
+        ],
+        "label_lift": [
+          2.348036461415131,
+          6.872757762779893,
+          3.154826830183627,
+          1.4127925540181232
+        ],
+        "max_lift": 6.872757762779893,
+        "mean_lift": 3.4471034020991933,
+        "score": 6.872757762779893
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_std:high:q80+macro:macro_event_entropy:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.071116,
+        "hits": 17779,
+        "label_rate": [
+          0.010574273018729962,
+          0.003374767984701052,
+          0.011924180212610384,
+          0.005118398110129928
+        ],
+        "label_lift": [
+          2.396707393184488,
+          6.343548843423029,
+          3.131349845748525,
+          1.9777427009775612
+        ],
+        "max_lift": 6.343548843423029,
+        "mean_lift": 3.4623371958334013,
+        "score": 6.343548843423029
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_trx_count:high:q80+macro:macro_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "macro_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.059048,
+        "hits": 14762,
+        "label_rate": [
+          0.008603170302127082,
+          0.0031161089283294947,
+          0.009687034277198211,
+          0.0038612654111908956
+        ],
+        "label_lift": [
+          1.9499479379254492,
+          5.857347609641907,
+          2.543864043381883,
+          1.4919881805219843
+        ],
+        "max_lift": 5.857347609641907,
+        "mean_lift": 2.9607869428678057,
+        "score": 5.857347609641907
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_max:high:q80+macro:macro_event_entropy:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.077256,
+        "hits": 19314,
+        "label_rate": [
+          0.010821165993579787,
+          0.0031065548306927616,
+          0.01206378792585689,
+          0.005798902350626489
+        ],
+        "label_lift": [
+          2.452666816314548,
+          5.839388779497672,
+          3.168011535151494,
+          2.2406886980782414
+        ],
+        "max_lift": 5.839388779497672,
+        "mean_lift": 3.425188957260489,
+        "score": 5.839388779497672
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_max:high:q80+macro:macro_dialog_latest_gap:low:q20",
+        "rules": [
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.058404,
+        "hits": 14601,
+        "label_rate": [
+          0.011711526607766592,
+          0.003081980686254366,
+          0.011916991986850216,
+          0.00650640367098144
+        ],
+        "label_lift": [
+          2.6544711259670426,
+          5.79319677867362,
+          3.1294621814207497,
+          2.514066333454961
+        ],
+        "max_lift": 5.79319677867362,
+        "mean_lift": 3.5227991048790934,
+        "score": 5.79319677867362
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_std:high:q80+macro:macro_dialog_latest_gap:low:q20",
+        "rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.054692,
+        "hits": 13673,
+        "label_rate": [
+          0.01060484165874351,
+          0.0030717472390843267,
+          0.011263073209975865,
+          0.005265852409858846
+        ],
+        "label_lift": [
+          2.4036359153997076,
+          5.773960975722418,
+          2.957739813544082,
+          2.034718860069106
+        ],
+        "max_lift": 5.773960975722418,
+        "mean_lift": 3.292513891183828,
+        "score": 5.773960975722418
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_max:high:q80+macro:macro_dialog_count:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.063264,
+        "hits": 15816,
+        "label_rate": [
+          0.011444107233181589,
+          0.0030349013657056147,
+          0.011760242792109257,
+          0.006322711178553364
+        ],
+        "label_lift": [
+          2.5938593003584742,
+          5.704701815236118,
+          3.0882990525497,
+          2.443087781512119
+        ],
+        "max_lift": 5.704701815236118,
+        "mean_lift": 3.4574869874141028,
+        "score": 5.704701815236118
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_std:high:q80+macro:macro_dialog_count:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.059324,
+        "hits": 14831,
+        "label_rate": [
+          0.01045108219270447,
+          0.0030341851527206525,
+          0.01092306654979435,
+          0.0051244015912615465
+        ],
+        "label_lift": [
+          2.368785628446163,
+          5.7033555502267905,
+          2.868452350261121,
+          1.9800624386636578
+        ],
+        "max_lift": 5.7033555502267905,
+        "mean_lift": 3.2301639918994334,
+        "score": 5.7033555502267905
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_latest_gap:low:q20+macro:macro_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.044828,
+        "hits": 11207,
+        "label_rate": [
+          0.01222450254305345,
+          0.003033818149370929,
+          0.010082983849379851,
+          0.004193807441777461
+        ],
+        "label_lift": [
+          2.7707394703203647,
+          5.7026656943062575,
+          2.6478423974211793,
+          1.620482009960379
+        ],
+        "max_lift": 5.7026656943062575,
+        "mean_lift": 3.185432393002045,
+        "score": 5.7026656943062575
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_active_days:high:q80+macro:macro_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "macro_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.06008,
+        "hits": 15020,
+        "label_rate": [
+          0.008455392809587218,
+          0.002996005326231691,
+          0.009254327563249001,
+          0.0038615179760319576
+        ],
+        "label_lift": [
+          1.9164534926534944,
+          5.6315889590821255,
+          2.4302330785842963,
+          1.4920857712642803
+        ],
+        "max_lift": 5.6315889590821255,
+        "mean_lift": 2.867590325396049,
+        "score": 5.6315889590821255
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_count:high:q80+macro:macro_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.048792,
+        "hits": 12198,
+        "label_rate": [
+          0.011887194622069192,
+          0.002951303492375799,
+          0.009673717002787342,
+          0.004099032628299721
+        ],
+        "label_lift": [
+          2.694287085691113,
+          5.547562955593607,
+          2.5403668599756672,
+          1.5838611392193667
+        ],
+        "max_lift": 5.547562955593607,
+        "mean_lift": 3.0915195101199386,
+        "score": 5.547562955593607
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_sum:high:q80+macro:macro_dialog_latest_gap:low:q20",
+        "rules": [
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.061,
+        "hits": 15250,
+        "label_rate": [
+          0.010950819672131148,
+          0.002885245901639344,
+          0.012131147540983607,
+          0.0070163934426229506
+        ],
+        "label_lift": [
+          2.482053416167531,
+          5.423394551953654,
+          3.1857005097120816,
+          2.7111257506271063
+        ],
+        "max_lift": 5.423394551953654,
+        "mean_lift": 3.4505685571150932,
+        "score": 5.423394551953654
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_sum:high:q80+macro:macro_dialog_count:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.066012,
+        "hits": 16503,
+        "label_rate": [
+          0.01084651275525662,
+          0.002847967036296431,
+          0.01236138883839302,
+          0.006907834939101982
+        ],
+        "label_lift": [
+          2.458411775896786,
+          5.353321496797802,
+          3.2461630352922843,
+          2.6691788790965925
+        ],
+        "max_lift": 5.353321496797802,
+        "mean_lift": 3.431768796770866,
+        "score": 5.353321496797802
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_sum:high:q80+macro:macro_event_entropy:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.085736,
+        "hits": 21434,
+        "label_rate": [
+          0.010637305216011944,
+          0.0028459456937575812,
+          0.012923392740505739,
+          0.006578333488849492
+        ],
+        "label_lift": [
+          2.410993929286479,
+          5.349521980747332,
+          3.3937480936202045,
+          2.54185992613968
+        ],
+        "max_lift": 5.349521980747332,
+        "mean_lift": 3.424030982448424,
+        "score": 5.349521980747332
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_std:high:q80+macro:macro_trx_count:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.093524,
+        "hits": 23381,
+        "label_rate": [
+          0.00881057268722467,
+          0.002608955989906334,
+          0.00958042855309867,
+          0.004790214276549335
+        ],
+        "label_lift": [
+          1.9969566380835608,
+          4.9040526126058905,
+          2.515868842725491,
+          1.8509328734734678
+        ],
+        "max_lift": 4.9040526126058905,
+        "mean_lift": 2.8169527417221025,
+        "score": 4.9040526126058905
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_std:high:q80+macro:macro_active_days:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.09518,
+        "hits": 23795,
+        "label_rate": [
+          0.008657280941374239,
+          0.0026055894095398193,
+          0.009245639840302584,
+          0.00474889682706451
+        ],
+        "label_lift": [
+          1.9622123620521845,
+          4.8977244540222165,
+          2.427951638734922,
+          1.8349678620805678
+        ],
+        "max_lift": 4.8977244540222165,
+        "mean_lift": 2.7807140792224727,
+        "score": 4.8977244540222165
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_event_entropy:high:q80+macro:macro_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.100952,
+        "hits": 25238,
+        "label_rate": [
+          0.01038117124970283,
+          0.002496235834852207,
+          0.012164196846025835,
+          0.005626436326174816
+        ],
+        "label_lift": [
+          2.3529399931330075,
+          4.692172621902645,
+          3.194379423851322,
+          2.1740480394802226
+        ],
+        "max_lift": 4.692172621902645,
+        "mean_lift": 3.103385019591799,
+        "score": 4.692172621902645
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_event_entropy:high:q80+macro:macro_amount_max:high:q70",
+        "rules": [
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.105104,
+        "hits": 26276,
+        "label_rate": [
+          0.010389709240371442,
+          0.00243568275232151,
+          0.012406759019637692,
+          0.005746688993758563
+        ],
+        "label_lift": [
+          2.354875167808577,
+          4.578351038198327,
+          3.258077473644352,
+          2.22051352154504
+        ],
+        "max_lift": 4.578351038198327,
+        "mean_lift": 3.102954300299074,
+        "score": 4.578351038198327
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_max:high:q80+macro:macro_trx_count:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.100628,
+        "hits": 25157,
+        "label_rate": [
+          0.009301586039670866,
+          0.0024247724291449695,
+          0.010215844496561594,
+          0.00556505147672616
+        ],
+        "label_lift": [
+          2.108247062482064,
+          4.557842911926635,
+          2.682732273256721,
+          2.1503290095541576
+        ],
+        "max_lift": 4.557842911926635,
+        "mean_lift": 2.8747878143048946,
+        "score": 4.557842911926635
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_latest_gap:low:q20+macro:macro_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.079544,
+        "hits": 19886,
+        "label_rate": [
+          0.011063059438801167,
+          0.0024137584230111636,
+          0.01211907874886855,
+          0.0065372623956552346
+        ],
+        "label_lift": [
+          2.5074930731643623,
+          4.537139892878127,
+          3.182531184051615,
+          2.525990106512842
+        ],
+        "max_lift": 4.537139892878127,
+        "mean_lift": 3.1882885641517364,
+        "score": 4.537139892878127
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_count:high:q80+macro:macro_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.086244,
+        "hits": 21561,
+        "label_rate": [
+          0.010852928899401697,
+          0.0024117619776448215,
+          0.01210518992625574,
+          0.006446825286396735
+        ],
+        "label_lift": [
+          2.459866024343086,
+          4.5333871760241005,
+          3.1788839092058137,
+          2.4910453193186766
+        ],
+        "max_lift": 4.5333871760241005,
+        "mean_lift": 3.165795607222919,
+        "score": 4.5333871760241005
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_max:high:q80+macro:macro_active_days:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.101588,
+        "hits": 25397,
+        "label_rate": [
+          0.009016813009410561,
+          0.0024018584872229003,
+          0.009843682324684017,
+          0.005236838996731897
+        ],
+        "label_lift": [
+          2.0437019513623214,
+          4.514771592524248,
+          2.585000610473744,
+          2.023508113111243
+        ],
+        "max_lift": 4.514771592524248,
+        "mean_lift": 2.7917455668678888,
+        "score": 4.514771592524248
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_count:high:q80+macro:macro_amount_max:high:q70",
+        "rules": [
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.088992,
+        "hits": 22248,
+        "label_rate": [
+          0.01141675656238763,
+          0.0023372887450557353,
+          0.012765192376842862,
+          0.006427544048903272
+        ],
+        "label_lift": [
+          2.5876601456000974,
+          4.393399896721307,
+          3.3522038804734406,
+          2.483595072991991
+        ],
+        "max_lift": 4.393399896721307,
+        "mean_lift": 3.204214748946709,
+        "score": 4.393399896721307
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_latest_gap:low:q20+macro:macro_amount_max:high:q70",
+        "rules": [
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.082156,
+        "hits": 20539,
+        "label_rate": [
+          0.011636399045717902,
+          0.0023370173815667754,
+          0.012902283460733239,
+          0.00662154924777253
+        ],
+        "label_lift": [
+          2.6374431200629878,
+          4.392889814975142,
+          3.3882046903186023,
+          2.5585584419522913
+        ],
+        "max_lift": 4.392889814975142,
+        "mean_lift": 3.244274016827256,
+        "score": 4.392889814975142
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_count:high:q80+macro:macro_amount_sum:high:q70",
+        "rules": [
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.094192,
+        "hits": 23548,
+        "label_rate": [
+          0.010234414812298285,
+          0.0022931883811788687,
+          0.01282486835400034,
+          0.006837098692033293
+        ],
+        "label_lift": [
+          2.3196769746822947,
+          4.310504475900129,
+          3.3678750929622736,
+          2.6418464806929265
+        ],
+        "max_lift": 4.310504475900129,
+        "mean_lift": 3.159975756059406,
+        "score": 4.310504475900129
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_event_entropy:high:q80+macro:macro_amount_sum:high:q70",
+        "rules": [
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.118376,
+        "hits": 29594,
+        "label_rate": [
+          0.009697911738865986,
+          0.002263972426843279,
+          0.012333581131310401,
+          0.006487801581401636
+        ],
+        "label_lift": [
+          2.19807609675113,
+          4.255587268502404,
+          3.238860591205462,
+          2.506878509042363
+        ],
+        "max_lift": 4.255587268502404,
+        "mean_lift": 3.0498506163753394,
+        "score": 4.255587268502404
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_trx_count:high:q80+macro:macro_event_entropy:high:q80",
+        "rules": [
+          {
+            "feature": "macro_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.115124,
+        "hits": 28781,
+        "label_rate": [
+          0.01011083701052778,
+          0.0022584343837948645,
+          0.011848094228831521,
+          0.0068447934401167435
+        ],
+        "label_lift": [
+          2.2916675001196234,
+          4.245177413148241,
+          3.1113692827813866,
+          2.6448197218379996
+        ],
+        "max_lift": 4.245177413148241,
+        "mean_lift": 3.0732584794718125,
+        "score": 4.245177413148241
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_latest_gap:low:q20+macro:macro_amount_sum:high:q70",
+        "rules": [
+          {
+            "feature": "macro_dialog_latest_gap",
+            "op": "low",
+            "quantile": "q20",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.087068,
+        "hits": 21767,
+        "label_rate": [
+          0.010474571599209812,
+          0.0022511140717600036,
+          0.01281756787798043,
+          0.006983047732806542
+        ],
+        "label_lift": [
+          2.3741096099750254,
+          4.231417428120308,
+          3.365957951150323,
+          2.698241009585217
+        ],
+        "max_lift": 4.231417428120308,
+        "mean_lift": 3.1674314997077184,
+        "score": 4.231417428120308
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_active_days:high:q80+macro:macro_event_entropy:high:q80",
+        "rules": [
+          {
+            "feature": "macro_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_event_entropy",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.118056,
+        "hits": 29514,
+        "label_rate": [
+          0.00989360981229247,
+          0.002236226875381175,
+          0.011519956630751508,
+          0.006640916175374398
+        ],
+        "label_lift": [
+          2.242431961081702,
+          4.2034339762804045,
+          3.0251986950502907,
+          2.5660417988309114
+        ],
+        "max_lift": 4.2034339762804045,
+        "mean_lift": 3.009276607810827,
+        "score": 4.2034339762804045
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_sum:high:q80+macro:macro_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.123368,
+        "hits": 30842,
+        "label_rate": [
+          0.005738927436612412,
+          0.0022047856818623954,
+          0.007068283509500032,
+          0.0031450619285390054
+        ],
+        "label_lift": [
+          1.3007541787426136,
+          4.144333988463149,
+          1.856166887998958,
+          1.2152480403937425
+        ],
+        "max_lift": 4.144333988463149,
+        "mean_lift": 2.1291257738996157,
+        "score": 4.144333988463149
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_std:high:q80+macro:macro_amount_sum:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.159948,
+        "hits": 39987,
+        "label_rate": [
+          0.006302048165653837,
+          0.002125690849526096,
+          0.007502438292445045,
+          0.0038012354015054895
+        ],
+        "label_lift": [
+          1.4283880701844598,
+          3.995659491590406,
+          1.9701781230160307,
+          1.4687926590052123
+        ],
+        "max_lift": 3.995659491590406,
+        "mean_lift": 2.215754585949027,
+        "score": 3.995659491590406
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_sum:high:q80+macro:macro_amount_max:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.157604,
+        "hits": 39401,
+        "label_rate": [
+          0.0067764777543717165,
+          0.00210654551914926,
+          0.008020101012664654,
+          0.004289231237785843
+        ],
+        "label_lift": [
+          1.5359197086064633,
+          3.9596720284760525,
+          2.1061189634098354,
+          1.6573536467487802
+        ],
+        "max_lift": 3.9596720284760525,
+        "mean_lift": 2.3147660868102826,
+        "score": 3.9596720284760525
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_count:high:q80+macro:macro_active_days:high:q80",
+        "rules": [
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.077716,
+        "hits": 19429,
+        "label_rate": [
+          0.011271810180657779,
+          0.0020587781151886354,
+          0.012558546502650677,
+          0.007720417931957383
+        ],
+        "label_lift": [
+          2.5548073845552537,
+          3.8698836751666077,
+          3.297937631998602,
+          2.9831599427965156
+        ],
+        "max_lift": 3.8698836751666077,
+        "mean_lift": 3.1764471586292444,
+        "score": 3.8698836751666077
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_sum:high:q80+macro:macro_trx_count:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.12834,
+        "hits": 32085,
+        "label_rate": [
+          0.00838398005298426,
+          0.002057035998129967,
+          0.009911173445535297,
+          0.0062646096306685365
+        ],
+        "label_lift": [
+          1.9002674644116637,
+          3.8666090190412916,
+          2.6027241191006554,
+          2.4206374152505936
+        ],
+        "max_lift": 3.8666090190412916,
+        "mean_lift": 2.697559504451051,
+        "score": 3.8666090190412916
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_sum:high:q80+macro:macro_active_days:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.12956,
+        "hits": 32390,
+        "label_rate": [
+          0.008243284964495215,
+          0.0020376659462797157,
+          0.009601728928681693,
+          0.006112997838839148
+        ],
+        "label_lift": [
+          1.868378278444065,
+          3.8301991471423227,
+          2.5214624287504446,
+          2.362054806352066
+        ],
+        "max_lift": 3.8301991471423227,
+        "mean_lift": 2.6455236651722247,
+        "score": 3.8301991471423227
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_trx_count:high:q80+macro:macro_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "macro_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.129828,
+        "hits": 32457,
+        "label_rate": [
+          0.008534368549157347,
+          0.0020334596543118586,
+          0.01007486828727239,
+          0.00554579905721416
+        ],
+        "label_lift": [
+          1.934353705611366,
+          3.8222925832929673,
+          2.6457112098929594,
+          2.1428898984598765
+        ],
+        "max_lift": 3.8222925832929673,
+        "mean_lift": 2.6363118493142927,
+        "score": 3.8222925832929673
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_active_days:high:q80+macro:macro_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "macro_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.132312,
+        "hits": 33078,
+        "label_rate": [
+          0.008253219662615635,
+          0.0020255154483342403,
+          0.009764798355402383,
+          0.005350988572465082
+        ],
+        "label_lift": [
+          1.8706300232583035,
+          3.807359865289925,
+          2.5642852824060878,
+          2.0676153680313303
+        ],
+        "max_lift": 3.807359865289925,
+        "mean_lift": 2.5774726347464116,
+        "score": 3.807359865289925
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_std:high:q80+macro:macro_amount_max:high:q80",
+        "rules": [
+          {
+            "feature": "macro_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.174452,
+        "hits": 43613,
+        "label_rate": [
+          0.0062366725517620895,
+          0.0019718891156306605,
+          0.00722261710957742,
+          0.0036457019695962213
+        ],
+        "label_lift": [
+          1.4135703879787147,
+          3.7065584880275573,
+          1.8966956695318853,
+          1.4086947332288335
+        ],
+        "max_lift": 3.7065584880275573,
+        "mean_lift": 2.106379819691748,
+        "score": 3.7065584880275573
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_amount_mean:high:q80+macro:macro_amount_sum:high:q70",
+        "rules": [
+          {
+            "feature": "macro_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_amount_sum",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.149008,
+        "hits": 37252,
+        "label_rate": [
+          0.00531515086438312,
+          0.001959626328787716,
+          0.006496295500912703,
+          0.0029260173950391927
+        ],
+        "label_lift": [
+          1.2047032784186582,
+          3.683508136819015,
+          1.7059599529707727,
+          1.1306095034927328
+        ],
+        "max_lift": 3.683508136819015,
+        "mean_lift": 1.9311952179252947,
+        "score": 3.683508136819015
+      },
+      {
+        "scale": "macro",
+        "name": "macro:pair:macro:macro_dialog_count:high:q80+macro:macro_trx_count:high:q80",
+        "rules": [
+          {
+            "feature": "macro_dialog_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "macro_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.077644,
+        "hits": 19411,
+        "label_rate": [
+          0.01153984853948792,
+          0.001957652877234558,
+          0.01298232960692391,
+          0.008088197413837515
+        ],
+        "label_lift": [
+          2.615559505776954,
+          3.6797986414183415,
+          3.409225211902287,
+          3.12526947984448
+        ],
+        "max_lift": 3.6797986414183415,
+        "mean_lift": 3.207463209735516,
+        "score": 3.6797986414183415
+      }
+    ],
+    "meso": [
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_mean:high:q80+meso:meso_density_change:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_density_change",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.077496,
+        "hits": 19374,
+        "label_rate": [
+          0.009755342211210901,
+          0.003200165169815216,
+          0.011665118199649015,
+          0.004593785485702488
+        ],
+        "label_lift": [
+          2.2110929762490708,
+          6.015348063562436,
+          3.0633188549498462,
+          1.7750330315697405
+        ],
+        "max_lift": 6.015348063562436,
+        "mean_lift": 3.2661982315827736,
+        "score": 6.015348063562436
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_trx_count:high:q80+meso:meso_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "meso_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.078884,
+        "hits": 19721,
+        "label_rate": [
+          0.009583692510521779,
+          0.003143856802393388,
+          0.011459865118401703,
+          0.004614370468029005
+        ],
+        "label_lift": [
+          2.1721877857030325,
+          5.909505267656744,
+          3.009418360924817,
+          1.782987043287869
+        ],
+        "max_lift": 5.909505267656744,
+        "mean_lift": 3.218524614393116,
+        "score": 5.909505267656744
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_volatility:high:q80+meso:meso_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.082248,
+        "hits": 20562,
+        "label_rate": [
+          0.009823947086859255,
+          0.003112537690886101,
+          0.011769283143663068,
+          0.004766073339169342
+        ],
+        "label_lift": [
+          2.2266425854168754,
+          5.8506347573047,
+          3.090673094449335,
+          1.8416048451195293
+        ],
+        "max_lift": 5.8506347573047,
+        "mean_lift": 3.2523888205726097,
+        "score": 5.8506347573047
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_mean:high:q80+meso:meso_active_days:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.083844,
+        "hits": 20961,
+        "label_rate": [
+          0.009016745384285102,
+          0.0030055817947617003,
+          0.0111635895234006,
+          0.0047230571060541005
+        ],
+        "label_lift": [
+          2.043686623818019,
+          5.649589839777632,
+          2.931614895850998,
+          1.8249834258323419
+        ],
+        "max_lift": 5.649589839777632,
+        "mean_lift": 3.112468696319748,
+        "score": 5.649589839777632
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_max:high:q80+meso:meso_density_change:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_density_change",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.112096,
+        "hits": 28024,
+        "label_rate": [
+          0.00984870111333143,
+          0.002569226377390808,
+          0.01202540679417642,
+          0.005316871253211533
+        ],
+        "label_lift": [
+          2.2322531988511853,
+          4.829372889832345,
+          3.1579324564538918,
+          2.0544324780570067
+        ],
+        "max_lift": 4.829372889832345,
+        "mean_lift": 3.0684977557986075,
+        "score": 4.829372889832345
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_max:high:q80+meso:meso_trx_count:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.114364,
+        "hits": 28591,
+        "label_rate": [
+          0.00968836347102235,
+          0.002518274981637578,
+          0.011856878038543598,
+          0.0053513343359798534
+        ],
+        "label_lift": [
+          2.195911938128366,
+          4.73359958954432,
+          3.1136759554998945,
+          2.0677489706259093
+        ],
+        "max_lift": 4.73359958954432,
+        "mean_lift": 3.0277341134496227,
+        "score": 4.73359958954432
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_mean:high:q80+meso:meso_amount_volatility:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.11174,
+        "hits": 27935,
+        "label_rate": [
+          0.00862717021657419,
+          0.002505817075353499,
+          0.00988007875425094,
+          0.004224091641310185
+        ],
+        "label_lift": [
+          1.9553876284166343,
+          4.710182472468983,
+          2.5945584963894275,
+          1.6321837872141363
+        ],
+        "max_lift": 4.710182472468983,
+        "mean_lift": 2.7230780961222956,
+        "score": 4.710182472468983
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_max:high:q80+meso:meso_amount_volatility:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.119848,
+        "hits": 29962,
+        "label_rate": [
+          0.00974567785862092,
+          0.0025031706828649624,
+          0.01218209732327615,
+          0.005440224284093184
+        ],
+        "label_lift": [
+          2.2089025064870627,
+          4.705208050498049,
+          3.199080179431762,
+          2.102095936666609
+        ],
+        "max_lift": 4.705208050498049,
+        "mean_lift": 3.0538216682708708,
+        "score": 4.705208050498049
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_std:high:q80+meso:meso_density_change:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_density_change",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.121632,
+        "hits": 30408,
+        "label_rate": [
+          0.00953696395685346,
+          0.002433570113128124,
+          0.011740331491712707,
+          0.005327545382794002
+        ],
+        "label_lift": [
+          2.1615965450710473,
+          4.57437991189497,
+          3.0830702446724545,
+          2.058556948529367
+        ],
+        "max_lift": 4.57437991189497,
+        "mean_lift": 2.9694009125419596,
+        "score": 4.57437991189497
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_max:high:q80+meso:meso_active_days:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.120096,
+        "hits": 30024,
+        "label_rate": [
+          0.009292565947242206,
+          0.002431388222755129,
+          0.011624034106048495,
+          0.005329070077271516
+        ],
+        "label_lift": [
+          2.106202617235314,
+          4.57027861420137,
+          3.052529964823659,
+          2.0591460885902304
+        ],
+        "max_lift": 4.57027861420137,
+        "mean_lift": 2.9470393212126433,
+        "score": 4.57027861420137
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_std:high:q80+meso:meso_trx_count:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.124316,
+        "hits": 31079,
+        "label_rate": [
+          0.009395411692782909,
+          0.0023810289906367643,
+          0.011647736413655524,
+          0.005373403262653238
+        ],
+        "label_lift": [
+          2.1295130763333883,
+          4.475618403452565,
+          3.0587543103086983,
+          2.076276376604806
+        ],
+        "max_lift": 4.475618403452565,
+        "mean_lift": 2.9350405416748644,
+        "score": 4.475618403452565
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_std:high:q80+meso:meso_amount_volatility:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.129592,
+        "hits": 32398,
+        "label_rate": [
+          0.009475893573677388,
+          0.0023458238162849558,
+          0.012006914007037472,
+          0.005432434100870424
+        ],
+        "label_lift": [
+          2.147754663118175,
+          4.409443263693525,
+          3.1530761573102604,
+          2.0990858195017092
+        ],
+        "max_lift": 4.409443263693525,
+        "mean_lift": 2.9523399759059172,
+        "score": 4.409443263693525
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_std:high:q80+meso:meso_active_days:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.130932,
+        "hits": 32733,
+        "label_rate": [
+          0.008981761525066446,
+          0.002291265695170012,
+          0.011395228057312192,
+          0.005346286622063361
+        ],
+        "label_lift": [
+          2.0357573719552233,
+          4.30689040445491,
+          2.992444342781563,
+          2.065798540209954
+        ],
+        "max_lift": 4.30689040445491,
+        "mean_lift": 2.8502226648504125,
+        "score": 4.30689040445491
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_amount_volatility:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.133756,
+        "hits": 33439,
+        "label_rate": [
+          0.009898621370256287,
+          0.002272795239092078,
+          0.012261132210891474,
+          0.006399712910075062
+        ],
+        "label_lift": [
+          2.243567853639231,
+          4.272171502052778,
+          3.2198351394147777,
+          2.4728411553613068
+        ],
+        "max_lift": 4.272171502052778,
+        "mean_lift": 3.0521039126170235,
+        "score": 4.272171502052778
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.142508,
+        "hits": 35627,
+        "label_rate": [
+          0.00746624750891178,
+          0.002245487972605047,
+          0.008336374098296236,
+          0.003564712156510512
+        ],
+        "label_lift": [
+          1.6922591815303218,
+          4.220842053768885,
+          2.1891738703509023,
+          1.377400369594479
+        ],
+        "max_lift": 4.220842053768885,
+        "mean_lift": 2.369918868811147,
+        "score": 4.220842053768885
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_density_change:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_density_change",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.131984,
+        "hits": 32996,
+        "label_rate": [
+          0.009758758637410596,
+          0.0022426960843738636,
+          0.011880227906412898,
+          0.0062431809916353494
+        ],
+        "label_lift": [
+          2.211867324889074,
+          4.215594143559894,
+          3.1198077485327986,
+          2.412357415624169
+        ],
+        "max_lift": 4.215594143559894,
+        "mean_lift": 2.989906658151484,
+        "score": 4.215594143559894
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_trx_count:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.135196,
+        "hits": 33799,
+        "label_rate": [
+          0.009586082428474215,
+          0.0021894138879848517,
+          0.01174590964229711,
+          0.006213201574011065
+        ],
+        "label_lift": [
+          2.172729471549006,
+          4.11543963906927,
+          3.0845350951410477,
+          2.400773405722977
+        ],
+        "max_lift": 4.11543963906927,
+        "mean_lift": 2.943369402870575,
+        "score": 4.11543963906927
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_std:high:q80+meso:meso_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.14532,
+        "hits": 36330,
+        "label_rate": [
+          0.00748692540600055,
+          0.0021469859620148637,
+          0.008147536471235893,
+          0.0035783099366914397
+        ],
+        "label_lift": [
+          1.6969459215776406,
+          4.03568789852418,
+          2.139584157362367,
+          1.3826545350430601
+        ],
+        "max_lift": 4.03568789852418,
+        "mean_lift": 2.313718128126812,
+        "score": 4.03568789852418
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_active_days:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.14062,
+        "hits": 35155,
+        "label_rate": [
+          0.009216327691651259,
+          0.002133409187882236,
+          0.011491964158725644,
+          0.006201109372777699
+        ],
+        "label_lift": [
+          2.0889228675546825,
+          4.01016764639518,
+          3.0178477307577847,
+          2.3961009941181217
+        ],
+        "max_lift": 4.01016764639518,
+        "mean_lift": 2.8782598097064422,
+        "score": 4.01016764639518
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_max:high:q80+meso:meso_amount_volatility:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.151496,
+        "hits": 37874,
+        "label_rate": [
+          0.008713101336008871,
+          0.002112266990547605,
+          0.010772561651792786,
+          0.004779004066113957
+        ],
+        "label_lift": [
+          1.974864310065474,
+          3.9704266739616636,
+          2.8289290051976854,
+          1.8466012620223946
+        ],
+        "max_lift": 3.9704266739616636,
+        "mean_lift": 2.655205312811804,
+        "score": 3.9704266739616636
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_density_change:high:q80+meso:meso_amount_max:high:q70",
+        "rules": [
+          {
+            "feature": "meso_density_change",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.150692,
+        "hits": 37673,
+        "label_rate": [
+          0.009343561702014705,
+          0.002096992541077164,
+          0.011546731080614764,
+          0.005680460807474849
+        ],
+        "label_lift": [
+          2.1177610385346113,
+          3.941715302776624,
+          3.032229800581608,
+          2.1949230322545783
+        ],
+        "max_lift": 3.941715302776624,
+        "mean_lift": 2.8216572935368553,
+        "score": 3.941715302776624
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_amount_max:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.171684,
+        "hits": 42921,
+        "label_rate": [
+          0.00796812749003984,
+          0.002073577036881713,
+          0.00945923906712332,
+          0.004310244402506931
+        ],
+        "label_lift": [
+          1.8060125770715867,
+          3.897701197146077,
+          2.484043872668939,
+          1.6654731076147338
+        ],
+        "max_lift": 3.897701197146077,
+        "mean_lift": 2.463307688625334,
+        "score": 3.897701197146077
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_trx_count:high:q80+meso:meso_amount_max:high:q70",
+        "rules": [
+          {
+            "feature": "meso_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.153832,
+        "hits": 38458,
+        "label_rate": [
+          0.009178844453689739,
+          0.0020541889853866557,
+          0.011545062145717405,
+          0.005746528680638619
+        ],
+        "label_lift": [
+          2.0804271200566045,
+          3.8612574913283,
+          3.031791529862764,
+          2.220451576753717
+        ],
+        "max_lift": 3.8612574913283,
+        "mean_lift": 2.7984819295003462,
+        "score": 3.8612574913283
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_volatility:high:q80+meso:meso_amount_max:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.157396,
+        "hits": 39349,
+        "label_rate": [
+          0.009301379958829958,
+          0.002007674909146357,
+          0.011741086177539455,
+          0.005819715875879946
+        ],
+        "label_lift": [
+          2.108200353315947,
+          3.7738250171924,
+          3.083268428975697,
+          2.248731018500752
+        ],
+        "max_lift": 3.7738250171924,
+        "mean_lift": 2.803506204496199,
+        "score": 3.7738250171924
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_amount_std:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.177584,
+        "hits": 44396,
+        "label_rate": [
+          0.00810883863411118,
+          0.0020046851067663752,
+          0.009482836291557798,
+          0.0044598612487611496
+        ],
+        "label_lift": [
+          1.8379054021104215,
+          3.76820508790672,
+          2.4902406227830354,
+          1.7232848720097178
+        ],
+        "max_lift": 3.76820508790672,
+        "mean_lift": 2.4549089962024735,
+        "score": 3.76820508790672
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_max:high:q80+meso:meso_amount_mean:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.155636,
+        "hits": 38909,
+        "label_rate": [
+          0.006990670538949857,
+          0.0020046775810223854,
+          0.007787401372433113,
+          0.003315428307075484
+        ],
+        "label_lift": [
+          1.5844674838961597,
+          3.768190941771401,
+          2.045010864609536,
+          1.2810773984062922
+        ],
+        "max_lift": 3.768190941771401,
+        "mean_lift": 2.1696866721708474,
+        "score": 3.768190941771401
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_mean:high:q80+meso:meso_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.161984,
+        "hits": 40496,
+        "label_rate": [
+          0.006963650730936389,
+          0.0020001975503753456,
+          0.007531608060055314,
+          0.0033830501777953378
+        ],
+        "label_lift": [
+          1.5783433207018107,
+          3.759769831532604,
+          1.977838251064946,
+          1.3072064056396204
+        ],
+        "max_lift": 3.759769831532604,
+        "mean_lift": 2.155789452234745,
+        "score": 3.759769831532604
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_active_days:high:q80+meso:meso_amount_max:high:q70",
+        "rules": [
+          {
+            "feature": "meso_active_days",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.1627,
+        "hits": 40675,
+        "label_rate": [
+          0.008801475107559926,
+          0.0019913952059004304,
+          0.01123540258143823,
+          0.005605408727719729
+        ],
+        "label_lift": [
+          1.9948946299999832,
+          3.74322407124141,
+          2.950473366974325,
+          2.1659230014372985
+        ],
+        "max_lift": 3.74322407124141,
+        "mean_lift": 2.7136287674132546,
+        "score": 3.74322407124141
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_std:high:q80+meso:meso_amount_volatility:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.166108,
+        "hits": 41527,
+        "label_rate": [
+          0.00840417078045609,
+          0.001974618922628651,
+          0.010330628265947456,
+          0.004816143713728418
+        ],
+        "label_lift": [
+          1.9048437852348343,
+          3.7116897041891934,
+          2.712875069839143,
+          1.8609519759383375
+        ],
+        "max_lift": 3.7116897041891934,
+        "mean_lift": 2.5475901338003775,
+        "score": 3.7116897041891934
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_std:high:q80+meso:meso_amount_max:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.17728,
+        "hits": 44320,
+        "label_rate": [
+          0.0077391696750902525,
+          0.001962996389891697,
+          0.009160649819494585,
+          0.004129061371841155
+        ],
+        "label_lift": [
+          1.7541182400476547,
+          3.689842838142287,
+          2.4056328307496284,
+          1.5954642085939548
+        ],
+        "max_lift": 3.689842838142287,
+        "mean_lift": 2.361264529383381,
+        "score": 3.689842838142287
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_amount_volatility:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.16712,
+        "hits": 41780,
+        "label_rate": [
+          0.008927716610818573,
+          0.0019626615605552898,
+          0.010794638583054093,
+          0.005672570607946386
+        ],
+        "label_lift": [
+          2.0235078447004926,
+          3.6892134596903943,
+          2.834726518659163,
+          2.191874268912823
+        ],
+        "max_lift": 3.6892134596903943,
+        "mean_lift": 2.684830522990718,
+        "score": 3.6892134596903943
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_trx_count:high:q80+meso:meso_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "meso_trx_count",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.167828,
+        "hits": 41957,
+        "label_rate": [
+          0.00893772195342851,
+          0.0019067140167314154,
+          0.011368782324761064,
+          0.00610148485354053
+        ],
+        "label_lift": [
+          2.0257756014117203,
+          3.58404890363048,
+          2.9854995600738086,
+          2.357606203068211
+        ],
+        "max_lift": 3.58404890363048,
+        "mean_lift": 2.7382325670460546,
+        "score": 3.58404890363048
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_volatility:high:q80+meso:meso_density_change:high:q80",
+        "rules": [
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_density_change",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.166528,
+        "hits": 41632,
+        "label_rate": [
+          0.009944273635664873,
+          0.0018975787855495772,
+          0.01181783243658724,
+          0.006581475787855496
+        ],
+        "label_lift": [
+          2.2539151486094453,
+          3.5668774164465735,
+          3.1034223835575734,
+          2.5430741065902227
+        ],
+        "max_lift": 3.5668774164465735,
+        "mean_lift": 2.8668222638009535,
+        "score": 3.5668774164465735
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_density_change:high:q80+meso:meso_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "meso_density_change",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.164464,
+        "hits": 41116,
+        "label_rate": [
+          0.009096215585173656,
+          0.0018970716995816714,
+          0.011382430197490028,
+          0.006007393715341959
+        ],
+        "label_lift": [
+          2.0616989086975646,
+          3.5659242473339687,
+          2.9890835602652386,
+          2.3212495036097214
+        ],
+        "max_lift": 3.5659242473339687,
+        "mean_lift": 2.734489054976623,
+        "score": 3.5659242473339687
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_max:high:q80+meso:meso_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.188292,
+        "hits": 47073,
+        "label_rate": [
+          0.007732670533001933,
+          0.0018906804325197035,
+          0.009134748157117668,
+          0.004142502071251036
+        ],
+        "label_lift": [
+          1.7526451797375189,
+          3.5539105874430517,
+          2.3988309236128327,
+          1.6006576782268298
+        ],
+        "max_lift": 3.5539105874430517,
+        "mean_lift": 2.3265110922550583,
+        "score": 3.5539105874430517
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_mean:high:q80+meso:meso_amount_sum:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_mean",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.171812,
+        "hits": 42953,
+        "label_rate": [
+          0.006821409447535678,
+          0.0018857821339603753,
+          0.0072870346657975,
+          0.0032826577887458386
+        ],
+        "label_lift": [
+          1.5461036825783496,
+          3.5447032593240135,
+          1.9136120445896796,
+          1.268414910643678
+        ],
+        "max_lift": 3.5447032593240135,
+        "mean_lift": 2.06820847428393,
+        "score": 3.5447032593240135
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_volatility:high:q80+meso:meso_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.169852,
+        "hits": 42463,
+        "label_rate": [
+          0.009137366648611733,
+          0.0018839931234250994,
+          0.01163365753714999,
+          0.006170077479217201
+        ],
+        "label_lift": [
+          2.071025985632759,
+          3.541340457565976,
+          3.055057126352413,
+          2.3841103088165383
+        ],
+        "max_lift": 3.541340457565976,
+        "mean_lift": 2.7628834695919218,
+        "score": 3.541340457565976
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_amount_std:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_std",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.19544,
+        "hits": 48860,
+        "label_rate": [
+          0.008125255832992223,
+          0.001882930822758903,
+          0.009578387228817029,
+          0.00501432664756447
+        ],
+        "label_lift": [
+          1.8416264354016825,
+          3.539343651802449,
+          2.5153327806767405,
+          1.9375296165241385
+        ],
+        "max_lift": 3.539343651802449,
+        "mean_lift": 2.4584581211012524,
+        "score": 3.539343651802449
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_volatility:high:q80+meso:meso_amount_sum:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_volatility",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.170468,
+        "hits": 42617,
+        "label_rate": [
+          0.009292066546213952,
+          0.0018771851608513034,
+          0.011662012811788722,
+          0.006147781401788019
+        ],
+        "label_lift": [
+          2.1060894257057914,
+          3.5285435354347805,
+          3.0625033644403157,
+          2.375495132066468
+        ],
+        "max_lift": 3.5285435354347805,
+        "mean_lift": 2.7681578644118385,
+        "score": 3.5285435354347805
+      },
+      {
+        "scale": "meso",
+        "name": "meso:pair:meso:meso_amount_sum:high:q80+meso:meso_amount_max:high:q70",
+        "rules": [
+          {
+            "feature": "meso_amount_sum",
+            "op": "high",
+            "quantile": "q80",
+            "weight": 1.0
+          },
+          {
+            "feature": "meso_amount_max",
+            "op": "high",
+            "quantile": "q70",
+            "weight": 1.0
+          }
+        ],
+        "coverage": 0.19726,
+        "hits": 49315,
+        "label_rate": [
+          0.008070566764676062,
+          0.001865558146608537,
+          0.009449457568691068,
+          0.0047855622021697256
+        ],
+        "label_lift": [
+          1.8292309076781643,
+          3.5066882455047685,
+          2.48147520186215,
+          1.8491353176853653
+        ],
+        "max_lift": 3.5066882455047685,
+        "mean_lift": 2.416632418182612,
+        "score": 3.5066882455047685
+      }
+    ]
+  }
+}
