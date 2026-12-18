@@ -25,7 +25,21 @@ python -m pip install -r requirements.txt
 python run.py plan
 ```
 
-## 取数据和检查
+## 从 GitHub 取回 56 个预处理文件
+
+先安装 Git LFS、GnuPG 2.2+ 和 zstd。数据在[单独的加密分支](https://github.com/xiaoxiaomiwang/ScaleMatch/tree/data/e3-inputs)，不需要访问源服务器。首次运行需预留约 16 GiB 可用空间，训练输出另计。
+
+```bash
+bash tools/fetch_inputs.sh
+python e3/tests/check_inputs.py
+python run.py check
+```
+
+按提示输入通过授权途径获得的 E3 密钥，输入时不显示字符。也可传入密钥文件路径，例如 `bash tools/fetch_inputs.sh "$HOME/.config/scale/e3.key"`，不要传入口令本身。只有全部 56 个文件的 SHA-256 正确，脚本才会安装到 inputs/synerise。下载缓存位于 .e3-download。可在运行前设置 E3_TRANSFER_CACHE 和 SM_DATA 指定其他绝对路径。下载中断后可重复执行，已有 synerise 目录将只做校验。
+
+## 可选的 SSH 同步
+
+如果已通过 GitHub 下载，请跳过本节。
 
 将 lab 换成有权登录源服务器的 SSH 别名，替换输入目录路径。两端都要有 rsync。已有相同输入则直接设置 SM_DATA 指向包含 synerise 子目录的绝对路径，跳过 pull。默认输入为本目录的 inputs，默认输出为 outputs。
 
