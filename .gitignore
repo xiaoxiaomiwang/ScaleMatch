@@ -1,0 +1,8 @@
+*.key
+.env
+suite/
+inputs/
+results/
+__pycache__/
+*.tmp
+*.part
