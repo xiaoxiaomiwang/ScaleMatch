@@ -1,0 +1,37 @@
+optimizer:
+  params:
+    lr: 5.0959637317021976e-05
+    weight_decay: 1.4980169378784764e-07
+model:
+  encoder:
+    params:
+      trx_cat_cardinalities:
+        event_type: 4
+        sku: 50001
+        product_category: 6444
+      trx_num_features:
+      - price
+      geo_cat_cardinalities:
+        url: 65537
+      cat_emb_dim: 64
+      num_emb_dim: 32
+      time_process: cat
+      num_norm: true
+      hidden_size: 256
+      num_layers: 2
+      dropout: 0.1
+      dialog_embedding_dim: 16
+      dialog_projection_size: 64
+      dialog_hidden_size: 256
+model_params:
+  trx_cat_cardinalities:
+    event_type: 4
+    sku: 50001
+    product_category: 6444
+  geo_cat_cardinalities:
+    url: 65537
+unsupervised_loss:
+  params:
+    selector: HardNegativePairSelector
+    neg_count: 5
+    margin: 1

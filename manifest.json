@@ -1,0 +1,357 @@
+{
+ "files": {
+  "synerise/cache/clients.npy": {
+   "bytes": 8000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/labels/category_train.npz": {
+   "bytes": 120868,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "310628ad718a0c845e6f64035dc6242d29c50bec8bba3a7acce89133c5cb13f0"
+  },
+  "synerise/cache/labels/category_validation.npz": {
+   "bytes": 115878,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "65055372eb97db61ebdbae578349a606b91e62392ca90b5fa7b264af6fa8b7a7"
+  },
+  "synerise/cache/manifest.json": {
+   "bytes": 1456,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "540727132b7bdb7300c2f23aec83e866051d12e64576cdafe04eb8ba90c69408"
+  },
+  "synerise/cache/scales/macro_base_dense.npy": {
+   "bytes": 480000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/macro_cat.npy": {
+   "bytes": 40000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/macro_semantic.npy": {
+   "bytes": 160000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/macro_semantic_mask.npy": {
+   "bytes": 10000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/meso_cat.npy": {
+   "bytes": 160000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/meso_dense.npy": {
+   "bytes": 6080000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/meso_semantic.npy": {
+   "bytes": 640000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/meso_semantic_mask.npy": {
+   "bytes": 40000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_category.npy": {
+   "bytes": 99222612,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_day_of_week.npy": {
+   "bytes": 24805749,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_delta_hours.npy": {
+   "bytes": 99222612,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_entity_hash.npy": {
+   "bytes": 99222612,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_event_type.npy": {
+   "bytes": 24805749,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_hour.npy": {
+   "bytes": 24805749,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_offsets.npy": {
+   "bytes": 8000136,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_price.npy": {
+   "bytes": 49611370,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_semantic.npy": {
+   "bytes": 396890064,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/scales/micro_semantic_mask.npy": {
+   "bytes": 24805749,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/cache/semantic_prototypes/prototype_embeddings.npz": {
+   "bytes": 46162,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "a18d22d6cc57e2fa87550ffa8235d43708ccf72b2226cf46d9b0a6042d7fd04b"
+  },
+  "synerise/ebes/train.parquet": {
+   "bytes": 426215670,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/42/data_isolation_audit.json": {
+   "bytes": 730,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "990abed81fbe5f39a5d2b1d37ce398c748ca00eb4b053ee97815c29372e52104"
+  },
+  "synerise/seeds/42/pretrain_split.npz": {
+   "bytes": 3385633,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/42/prototypes/macro_mask.npy": {
+   "bytes": 10000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/42/prototypes/macro_soft.npy": {
+   "bytes": 40000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/42/prototypes/meso_mask.npy": {
+   "bytes": 8000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/42/prototypes/meso_soft.npy": {
+   "bytes": 32000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/42/prototypes/summary.json": {
+   "bytes": 614,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "9f506d5c46da20af01013f6ecbfec70e34ca4f4f242645c816d46093b4cc7c04"
+  },
+  "synerise/seeds/42/prototypes/thresholds.json": {
+   "bytes": 8945,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "a77567c5d1e08b19be3b9ccff519a4dd697bef5787b4d024befa3867294bf219"
+  },
+  "synerise/seeds/43/data_isolation_audit.json": {
+   "bytes": 730,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "80673dea4d039e7a942076ce97379fccd9bca132c255c04c9cd5309c6be02a9d"
+  },
+  "synerise/seeds/43/pretrain_split.npz": {
+   "bytes": 3385645,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/43/prototypes/macro_mask.npy": {
+   "bytes": 10000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/43/prototypes/macro_soft.npy": {
+   "bytes": 40000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/43/prototypes/meso_mask.npy": {
+   "bytes": 8000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/43/prototypes/meso_soft.npy": {
+   "bytes": 32000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/43/prototypes/summary.json": {
+   "bytes": 614,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "c0d8de7b8f3518bc9375c6f4d1c519b0c8de2139544f66351f13ef69a3e22174"
+  },
+  "synerise/seeds/43/prototypes/thresholds.json": {
+   "bytes": 8949,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "8912ee5cbcadcbe7e5374588247008e7550b6b0c462614cef8f4e425b891181e"
+  },
+  "synerise/seeds/44/data_isolation_audit.json": {
+   "bytes": 730,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "84798927df9b8eca1427326886e9701fff9214c276119ab86b50bf46040fd618"
+  },
+  "synerise/seeds/44/pretrain_split.npz": {
+   "bytes": 3386003,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/44/prototypes/macro_mask.npy": {
+   "bytes": 10000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/44/prototypes/macro_soft.npy": {
+   "bytes": 40000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/44/prototypes/meso_mask.npy": {
+   "bytes": 8000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/44/prototypes/meso_soft.npy": {
+   "bytes": 32000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/44/prototypes/summary.json": {
+   "bytes": 614,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "6b424512634fb4a9f82db246edff9befd22df2458a49f3d3428127ad67a27b03"
+  },
+  "synerise/seeds/44/prototypes/thresholds.json": {
+   "bytes": 8936,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "960fb67f409e4e1cbb95b53e4ec058f6710b3d7a6599af8e1458110e0434efc4"
+  },
+  "synerise/seeds/45/data_isolation_audit.json": {
+   "bytes": 730,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "4191c7053937eae920d625b95562b115a124e66638bba95b45addf6b4002b6bb"
+  },
+  "synerise/seeds/45/pretrain_split.npz": {
+   "bytes": 3385702,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/45/prototypes/macro_mask.npy": {
+   "bytes": 10000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/45/prototypes/macro_soft.npy": {
+   "bytes": 40000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/45/prototypes/meso_mask.npy": {
+   "bytes": 8000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/45/prototypes/meso_soft.npy": {
+   "bytes": 32000128,
+   "groups": [
+    "e3"
+   ]
+  },
+  "synerise/seeds/45/prototypes/summary.json": {
+   "bytes": 614,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "c15aea6c060346b59680a66a5ff9501c767dd4ac46307228cf5d2b9069152482"
+  },
+  "synerise/seeds/45/prototypes/thresholds.json": {
+   "bytes": 8960,
+   "groups": [
+    "e3"
+   ],
+   "sha256": "3e4936f6877ce6354025ddc74d1fa5a6e2bc07b4a861f72f4fce84330d3a5b43"
+  }
+ },
+ "version": 1
+}

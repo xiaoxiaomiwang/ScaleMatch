@@ -1,0 +1,158 @@
+experiment:
+  name: synerise_category_100_v10_ema_pos20
+  seed: 42
+  device: cuda
+  num_workers: 4
+  mixed_precision: true
+
+data:
+  # Independent v4 cache; raw data and all previous caches remain read-only.
+  anchor: "2022-11-10T00:00:00"
+  semantic_code_length: 16
+  entity_hash_buckets: 262144
+  duckdb_threads: 8
+  duckdb_memory_limit: 48GB
+  windows:
+    macro_days: 140
+    macro_bucket_days: 28
+    meso_days: 140
+    meso_bucket_days: 7
+    micro_days: 140
+    micro_max_events: 64
+
+task:
+  name: category
+  num_labels: 100
+
+semantic_prototypes:
+  enabled: true
+  threshold_fit_users: 250000
+  chunk_size: 20000
+  loss_weight: 1.0
+  macro_weight: 0.05
+  meso_weight: 0.04
+  text_ce_weight: 0.02
+  learnable_text_delta: true
+  text_delta_scale: 0.02
+  dual_proto:
+    enabled: true
+    task_dim: 192
+    final_loss_weight: 0.2
+    task_aux_weight: 0.0
+    beta_init: 0.05
+    beta_max: 0.3
+  embedding_model:
+    backend: qwen
+    device: cuda
+    torch_dtype: bfloat16
+    batch_size: 16
+    max_length: 1024
+
+model:
+  # Only dimensions and Synerise field embeddings differ from MBD v15.
+  d_model: 192
+  nhead: 6
+  ff_dim: 384
+  num_layers: 2
+  dropout: 0.1
+  cat_emb_dim: 24
+  semantic_emb_dim: 16
+  time_hidden_dim: 64
+  projector_type: learnable_queries
+  meso_tokens: 4
+  micro_tokens: 8
+  tau_macro: 120.0
+  tau_meso: 45.0
+  tau_micro: 14.0
+  v15_enforce_modality_order: true
+  v15_macro_weight_init: 0.7
+  v15_meso_weight_init: 1.0
+  v15_micro_weight_init: 1.3
+  v15_semantic_tokens_meso: 2
+  v15_semantic_hidden_dim: 192
+  v15_semantic_nhead: 6
+  v15_horizon_fusion_layers: 1
+  v15_horizon_nhead: 6
+  v15_horizon_ff_dim: 384
+  v15_cross_horizon_layers: 2
+  v15_cross_horizon_nhead: 6
+  v15_cross_horizon_ff_dim: 384
+  head_type: mlp
+  head_hidden_dim: 192
+  macro_text_profile:
+    use_text_delta: false
+    temperature: 1.0
+    meso_llm_residual_scale: 1.0
+  macro_semantic_sketch:
+    numeric_residual_scale: 1.0
+# MBD-v15-aligned strict pretraining. Both subsets come only from the official
+# training user set. Official validation targets are not instantiated until
+# finetuning evaluation begins.
+pretraining:
+  enabled: true
+  strict_isolation: true
+  internal_val_ratio: 0.10
+  epochs: 3
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  grad_accum_steps: 1
+  temperature: 0.2
+  mask_prob_dense: 0.15
+  mask_prob_cat: 0.15
+  mask_prob_time: 0.15
+  mask_prob_semantic: 0.15
+  mask_prob_modality: 0.10
+  weight_contrastive: 1.0
+  weight_reconstruction: 1.0
+  weight_alignment: 0.2
+  include_model_aux_loss: true
+  scheduler:
+    use: true
+    min_lr: 0.00001
+    warmup_epochs: 0
+  # Text prototypes are fixed and target-independent; only their embeddings are
+  # reused. Thresholds/soft assignments are refitted inside each v4 run.
+
+training:
+  epochs: 15
+  batch_size: 256
+  lr: 0.0005
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  grad_accum_steps: 1
+  early_stopping_patience: 4
+  monitor_metric: macro_auroc
+  monitor_mode: max
+  ema:
+    enabled: true
+    decay: 0.999
+    start_epoch: 2
+  constrained_checkpoint:
+    min_macro_auroc: 0.7688
+  ranking_loss:
+    enabled: false
+    weight: 0.0
+    hard_negative_topk: 10
+    margin: 0.0
+  loss:
+    # Original v15 task objective: BCE with sqrt/capped positive weights.
+    type: bce_pos_weight
+    use_sqrt_pos_weight: true
+    pos_weight_max: 20.0
+  positive_user_sampling:
+    enabled: false
+    target_positive_fraction: 0.50
+  scheduler:
+    use: true
+    min_lr: 0.00001
+    warmup_epochs: 1
+
+evaluation:
+  topk: [5, 10]
+  save_best_predictions: true
+
+pipeline:
+  auto_resume: true
+  skip_completed: true
